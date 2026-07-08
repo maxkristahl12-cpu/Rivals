@@ -1,0 +1,349 @@
+--[[
+  Rivals Script | Credit: Max
+  Features: Aimbot, ESP, Wallhack
+]]
+
+-- Warte bis das Spiel geladen ist
+repeat wait() until game:IsLoaded()
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local CreditLabel = Instance.new("TextLabel")
+local StatusText = Instance.new("TextLabel")
+local AimbotBtn = Instance.new("TextButton")
+local ESPBtn = Instance.new("TextButton")
+local WallhackBtn = Instance.new("TextButton")
+local CloseBtn = Instance.new("TextButton")
+local FOVBox = Instance.new("TextBox")
+local SmoothBox = Instance.new("TextBox")
+
+-- GUI Setup
+ScreenGui.Name = "RivalsGUI"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+-- Main Frame
+MainFrame.Size = UDim2.new(0, 300, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 2
+MainFrame.BorderColor3 = Color3.fromRGB(255, 255, 255)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+-- Title
+Title.Size = UDim2.new(1, 0, 0, 35)
+Title.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Title.BorderSizePixel = 0
+Title.Text = "Rivals | Credit: Yaxi Hub"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.SourceSansBold
+Title.Parent = MainFrame
+
+-- Credit
+CreditLabel.Size = UDim2.new(1, 0, 0, 20)
+CreditLabel.Position = UDim2.new(0, 0, 0.1, 0)
+CreditLabel.BackgroundTransparency = 1
+CreditLabel.Text = "Made by Yaxi Hub"
+CreditLabel.TextColor3 = Color3.fromRGB(255, 200, 0)
+CreditLabel.TextScaled = true
+CreditLabel.Font = Enum.Font.SourceSans
+CreditLabel.Parent = MainFrame
+
+-- Status
+StatusText.Size = UDim2.new(0.9, 0, 0, 20)
+StatusText.Position = UDim2.new(0.05, 0, 0.16, 0)
+StatusText.BackgroundTransparency = 1
+StatusText.Text = "Ready"
+StatusText.TextColor3 = Color3.fromRGB(200, 200, 200)
+StatusText.TextScaled = true
+StatusText.Font = Enum.Font.SourceSans
+StatusText.Parent = MainFrame
+
+-- Buttons erstellen
+local function createButton(text, pos)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0.8, 0, 0, 30)
+    btn.Position = UDim2.new(0.1, 0, pos, 0)
+    btn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    btn.BorderSizePixel = 1
+    btn.BorderColor3 = Color3.fromRGB(100, 100, 100)
+    btn.Text = text .. " [OFF]"
+    btn.TextColor3 = Color3.fromRGB(255, 100, 100)
+    btn.TextScaled = true
+    btn.Font = Enum.Font.SourceSans
+    btn.Parent = MainFrame
+    return btn
+end
+
+AimbotBtn = createButton("Aimbot", 0.22)
+ESPBtn = createButton("ESP", 0.33)
+WallhackBtn = createButton("Wallhack", 0.44)
+
+-- FOV Box
+local fovLabel = Instance.new("TextLabel")
+fovLabel.Size = UDim2.new(0.35, 0, 0, 25)
+fovLabel.Position = UDim2.new(0.1, 0, 0.56, 0)
+fovLabel.BackgroundTransparency = 1
+fovLabel.Text = "FOV:"
+fovLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+fovLabel.TextScaled = true
+fovLabel.Font = Enum.Font.SourceSans
+fovLabel.Parent = MainFrame
+
+FOVBox.Size = UDim2.new(0.4, 0, 0, 25)
+FOVBox.Position = UDim2.new(0.5, 0, 0.56, 0)
+FOVBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+FOVBox.BorderSizePixel = 1
+FOVBox.BorderColor3 = Color3.fromRGB(100, 100, 100)
+FOVBox.Text = "100"
+FOVBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+FOVBox.TextScaled = true
+FOVBox.Font = Enum.Font.SourceSans
+FOVBox.Parent = MainFrame
+
+-- Smooth Box
+local smoothLabel = Instance.new("TextLabel")
+smoothLabel.Size = UDim2.new(0.35, 0, 0, 25)
+smoothLabel.Position = UDim2.new(0.1, 0, 0.66, 0)
+smoothLabel.BackgroundTransparency = 1
+smoothLabel.Text = "Smooth:"
+smoothLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+smoothLabel.TextScaled = true
+smoothLabel.Font = Enum.Font.SourceSans
+smoothLabel.Parent = MainFrame
+
+SmoothBox.Size = UDim2.new(0.4, 0, 0, 25)
+SmoothBox.Position = UDim2.new(0.5, 0, 0.66, 0)
+SmoothBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+SmoothBox.BorderSizePixel = 1
+SmoothBox.BorderColor3 = Color3.fromRGB(100, 100, 100)
+SmoothBox.Text = "0.5"
+SmoothBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+SmoothBox.TextScaled = true
+SmoothBox.Font = Enum.Font.SourceSans
+SmoothBox.Parent = MainFrame
+
+-- Close Button
+CloseBtn.Size = UDim2.new(0.8, 0, 0, 35)
+CloseBtn.Position = UDim2.new(0.1, 0, 0.78, 0)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+CloseBtn.BorderSizePixel = 1
+CloseBtn.BorderColor3 = Color3.fromRGB(100, 100, 100)
+CloseBtn.Text = "Close"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextScaled = true
+CloseBtn.Font = Enum.Font.SourceSans
+CloseBtn.Parent = MainFrame
+
+-- Services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+
+-- Variablen
+local aimbotEnabled = false
+local espEnabled = false
+local wallhackEnabled = false
+local fovValue = 100
+local smoothValue = 0.5
+
+-- ESP Objects
+local espObjects = {}
+
+-- Funktionen
+local function getClosestPlayer()
+    local closest = nil
+    local shortest = fovValue
+    local mousePos = UserInputService:GetMouseLocation()
+    
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            local pos = player.Character.HumanoidRootPart.Position
+            local screenPos, onScreen = Camera:WorldToViewportPoint(pos)
+            
+            if onScreen then
+                local dist = (Vector2.new(screenPos.X, screenPos.Y) - mousePos).Magnitude
+                if dist < shortest then
+                    shortest = dist
+                    closest = player
+                end
+            end
+        end
+    end
+    
+    return closest
+end
+
+local function createESP(player)
+    if player == LocalPlayer then return end
+    
+    local esp = Instance.new("BillboardGui")
+    esp.Name = "ESP_" .. player.Name
+    esp.Size = UDim2.new(0, 200, 0, 50)
+    esp.StudsOffset = Vector3.new(0, 3, 0)
+    esp.AlwaysOnTop = true
+    esp.Enabled = espEnabled
+    
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = player.Name
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nameLabel.TextScaled = true
+    nameLabel.Font = Enum.Font.SourceSansBold
+    nameLabel.Parent = esp
+    
+    local healthLabel = Instance.new("TextLabel")
+    healthLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    healthLabel.Position = UDim2.new(0, 0, 0.5, 0)
+    healthLabel.BackgroundTransparency = 1
+    healthLabel.Text = "100 HP"
+    healthLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    healthLabel.TextScaled = true
+    healthLabel.Font = Enum.Font.SourceSans
+    healthLabel.Parent = esp
+    
+    esp.Parent = player.Character
+    espObjects[player] = {gui = esp, nameLabel = nameLabel, healthLabel = healthLabel}
+end
+
+local function removeESP(player)
+    if espObjects[player] then
+        espObjects[player].gui:Destroy()
+        espObjects[player] = nil
+    end
+end
+
+-- Toggle Funktionen
+local function toggleAimbot()
+    aimbotEnabled = not aimbotEnabled
+    AimbotBtn.Text = "Aimbot [" .. (aimbotEnabled and "ON" or "OFF") .. "]"
+    AimbotBtn.TextColor3 = aimbotEnabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 100, 100)
+    StatusText.Text = aimbotEnabled and "Aimbot ON" or "Aimbot OFF"
+end
+
+local function toggleESP()
+    espEnabled = not espEnabled
+    ESPBtn.Text = "ESP [" .. (espEnabled and "ON" or "OFF") .. "]"
+    ESPBtn.TextColor3 = espEnabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 100, 100)
+    StatusText.Text = espEnabled and "ESP ON" or "ESP OFF"
+    
+    for player, data in pairs(espObjects) do
+        if data.gui then
+            data.gui.Enabled = espEnabled
+        end
+    end
+end
+
+local function toggleWallhack()
+    wallhackEnabled = not wallhackEnabled
+    WallhackBtn.Text = "Wallhack [" .. (wallhackEnabled and "ON" or "OFF") .. "]"
+    WallhackBtn.TextColor3 = wallhackEnabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 100, 100)
+    StatusText.Text = wallhackEnabled and "Wallhack ON" or "Wallhack OFF"
+end
+
+-- Button Events
+AimbotBtn.MouseButton1Click:Connect(toggleAimbot)
+ESPBtn.MouseButton1Click:Connect(toggleESP)
+WallhackBtn.MouseButton1Click:Connect(toggleWallhack)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- FOV und Smoothness
+FOVBox.FocusLost:Connect(function()
+    local val = tonumber(FOVBox.Text)
+    if val then
+        fovValue = val
+        StatusText.Text = "FOV: " .. fovValue
+    end
+end)
+
+SmoothBox.FocusLost:Connect(function()
+    local val = tonumber(SmoothBox.Text)
+    if val then
+        smoothValue = val
+        StatusText.Text = "Smooth: " .. smoothValue
+    end
+end)
+
+-- Spieler Events
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(char)
+        wait(0.5)
+        createESP(player)
+    end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    removeESP(player)
+end)
+
+-- Für existierende Spieler
+for _, player in ipairs(Players:GetPlayers()) do
+    if player ~= LocalPlayer then
+        createESP(player)
+    end
+end
+
+-- Main Loop
+RunService.RenderStepped:Connect(function()
+    -- Aimbot
+    if aimbotEnabled then
+        local target = getClosestPlayer()
+        if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+            local targetPos = target.Character.HumanoidRootPart.Position
+            local lookAt = CFrame.lookAt(Camera.CFrame.Position, targetPos)
+            Camera.CFrame = Camera.CFrame:Lerp(lookAt, smoothValue)
+        end
+    end
+    
+    -- ESP Update
+    if espEnabled then
+        for player, data in pairs(espObjects) do
+            if player.Character and player.Character:FindFirstChild("Humanoid") then
+                local humanoid = player.Character.Humanoid
+                data.healthLabel.Text = math.floor(humanoid.Health) .. " HP"
+                
+                if humanoid.Health > 60 then
+                    data.healthLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+                elseif humanoid.Health > 30 then
+                    data.healthLabel.TextColor3 = Color3.fromRGB(255, 255, 0)
+                else
+                    data.healthLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+                end
+            end
+        end
+    end
+    
+    -- Wallhack
+    if wallhackEnabled then
+        for _, player in ipairs(Players:GetPlayers()) do
+            if player ~= LocalPlayer and player.Character then
+                for _, part in ipairs(player.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.LocalTransparencyModifier = 0.5
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- T Key
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if input.KeyCode == Enum.KeyCode.T and not gameProcessed then
+        toggleAimbot()
+    end
+end)
+
+print("=== RIVALS SCRIPT GELADEN ===")
+print("Credit: Yaxi Hub")
+print("Drücke T für Aimbot Toggle")
